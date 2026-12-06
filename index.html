@@ -17,6 +17,7 @@
   --cyan:#00F0FF;
   --blue:#00D1FF;
   --ice:#7FA8FF;
+  --cherry:#FF1F4B;
   --text:#EAF6FF;
   --muted:#8EA3C7;
   --line:rgba(0,240,255,.14);
@@ -42,6 +43,7 @@ main{overflow-x:clip}
 .brand{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
 .brand i{width:9px;height:9px;border:1.5px solid var(--cyan);transform:rotate(45deg);box-shadow:0 0 10px var(--cyan)}
 .brand em{font-style:normal;color:var(--cyan)}
+.brand em::after{content:"";display:inline-block;width:5px;height:5px;margin-left:5px;background:var(--cherry);box-shadow:0 0 8px var(--cherry);vertical-align:middle}
 .nav-links{display:flex;gap:32px;font-size:14px;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
 .nav-cta{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;border:1px solid var(--line);border-radius:4px;white-space:nowrap;transition:border-color .3s,box-shadow .3s}
@@ -73,6 +75,7 @@ main{overflow-x:clip}
 .hero p.lead{font-size:clamp(16px,1.35vw,18px);font-weight:300;color:#C4D3EC;max-width:480px;margin-bottom:38px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .meta{display:flex;gap:34px;margin-top:54px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta b::after{content:".";color:var(--cherry)}
 .meta b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.01em;color:var(--text);font-weight:500;margin-bottom:4px;text-transform:none}
 .ticker{position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:24px;display:flex;align-items:center;gap:22px;padding:12px 20px}
 .ticker .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);display:inline-flex;gap:10px;align-items:center;white-space:nowrap}
@@ -82,7 +85,7 @@ main{overflow-x:clip}
 @keyframes feedIn{from{opacity:0;transform:translateX(-14px)}}
 .tag{font-size:10px;letter-spacing:.1em;padding:2px 7px;border:1px solid;border-radius:2px}
 .tag.long{color:var(--cyan);border-color:rgba(0,240,255,.45)}
-.tag.short{color:var(--ice);border-color:rgba(127,168,255,.45)}
+.tag.short{color:var(--cherry);border-color:rgba(255,31,75,.5)}
 .tag.hold{color:var(--muted);border-color:rgba(142,163,199,.35)}
 .ticker .note{font-family:var(--mono);font-size:10px;color:rgba(142,163,199,.6);white-space:nowrap}
 
@@ -101,6 +104,7 @@ main{overflow-x:clip}
 .track .runner{position:absolute;top:16px;left:20px;width:9px;height:9px;background:var(--cyan);box-shadow:0 0 16px 3px var(--cyan);transform:rotate(45deg);animation:run 6s cubic-bezier(.6,0,.4,1) infinite}
 @keyframes run{0%{left:20px}22%,28%{left:calc(33.3% - 4px)}47%,53%{left:calc(66.6% - 10px)}72%,78%{left:calc(100% - 30px)}100%{left:calc(100% - 30px);opacity:0}}
 .stop{position:relative;padding-top:62px}
+.stop:nth-child(4) .node{border-color:var(--cherry);box-shadow:0 0 12px rgba(255,31,75,.5)}
 .stop .node{position:absolute;top:10px;left:10px;width:21px;height:21px;border:1px solid var(--cyan);background:var(--void);transform:rotate(45deg)}
 .stop .card{padding:26px;height:100%}
 .stop .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--cyan)}
@@ -196,7 +200,7 @@ footer a:hover{color:var(--text)}
       </div>
     </div>
     <div class="ticker glass" aria-label="Example decisions">
-      <span class="lbl"><i class="dot"></i>Cloud decisions</span>
+      <span class="lbl"><i class="dot" style="background:var(--cherry);box-shadow:0 0 10px var(--cherry)"></i>Cloud decisions</span>
       <ul id="feed"></ul>
       <span class="note">Illustrative simulation, not signals</span>
     </div>
@@ -365,7 +369,7 @@ footer a:hover{color:var(--text)}
     nodes = Array.from({ length: n }, () => ({
       x: mobile ? rnd(.06, .94) * W : rnd(.46, .98) * W,
       y: mobile ? rnd(.06, .22) * H : rnd(.08, .36) * H,
-      vx: rnd(-5, 5), vy: rnd(-3, 3), ph: rnd(0, 6), flash: 0,
+      vx: rnd(-5, 5), vy: rnd(-3, 3), ph: rnd(0, 6), flash: 0, red: Math.random() < .2,
     }));
     edges = [];
     const maxD = mobile ? 130 : 210;
@@ -384,7 +388,7 @@ footer a:hover{color:var(--text)}
   const feed = document.getElementById('feed');
   function decide(nd) {
     const [act, cls] = pick(ACTS), sym = pick(SYMS), conf = rnd(.61, .96).toFixed(2);
-    if (nd) { chips.push({ x: nd.x, y: nd.y - 18, text: `${sym}  ${act}  ${conf}`, life: 0 }); if (chips.length > (mobile ? 1 : 3)) chips.shift(); }
+    if (nd) { chips.push({ x: nd.x, y: nd.y - 18, text: `${sym}  ${act}  ${conf}`, life: 0, red: cls === 'short' }); if (chips.length > (mobile ? 1 : 3)) chips.shift(); }
     const li = document.createElement('li');
     li.innerHTML = `<b>${sym}</b>${conf}<span class="tag ${cls}">${act}</span>`;
     feed.prepend(li);
@@ -401,12 +405,12 @@ footer a:hover{color:var(--text)}
 
   const BUCKETS = 10;
   const bucket = Array.from({ length: BUCKETS }, () => []);
-  const hot = [];
+  const hot = [], ember = [];
   function drawHead() {
     const ry = Math.sin(t * .22) * .38 - .22, rx = .06 + Math.sin(t * .15) * .05;
     const cyR = Math.cos(ry), syR = Math.sin(ry), cxR = Math.cos(rx), sxR = Math.sin(rx);
     const cam = 3.4, F = 3.4, scanY = 1.3 - ((t * .22) % 1) * 2.9;
-    for (const b of bucket) b.length = 0; hot.length = 0;
+    for (const b of bucket) b.length = 0; hot.length = 0; ember.length = 0;
 
     // halo
     const gl = ctx.createRadialGradient(hx, hy, 0, hx, hy, hs * 1.7);
@@ -428,6 +432,7 @@ footer a:hover{color:var(--text)}
       const d = Math.abs(p.y - scanY);
       if (d < .07) { hot.push(px, py, s); continue; }
       if (p.eye) { hot.push(px, py, s * 1.2); continue; }
+      if (p.crown && p.ph < .13 && fade < .9) { ember.push(px, py, s, fade); continue; }
       const bi = Math.max(0, Math.min(BUCKETS - 1, Math.floor(b * BUCKETS)));
       bucket[bi].push(px, py, s);
     }
@@ -440,6 +445,8 @@ footer a:hover{color:var(--text)}
     }
     ctx.fillStyle = 'rgba(210,252,255,.95)'; ctx.shadowColor = '#00F0FF'; ctx.shadowBlur = 8;
     for (let j = 0; j < hot.length; j += 3) { const sz = base * 1.5 * hot[j + 2]; ctx.fillRect(hot[j], hot[j + 1], sz, sz); }
+    ctx.shadowColor = '#FF1F4B';
+    for (let j = 0; j < ember.length; j += 4) { ctx.fillStyle = `rgba(255,31,75,${ember[j + 3]})`; const sz = base * 2.2 * ember[j + 2]; ctx.fillRect(ember[j], ember[j + 1], sz, sz); }
     ctx.shadowBlur = 0;
     ctx.globalCompositeOperation = 'source-over';
   }
@@ -480,10 +487,11 @@ footer a:hover{color:var(--text)}
       ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(crown.x, crown.y); ctx.lineTo(n.x, n.y); ctx.stroke();
     }
     for (const nd of nodes) {
-      const r = 1.6 + nd.flash * 2.5;
-      ctx.fillStyle = `rgba(0,240,255,${.55 + nd.flash * .45})`;
+      const r = (nd.red ? 2.8 : 1.6) + nd.flash * 2.5;
+      const rgb = nd.red ? '255,31,75' : '0,240,255';
+      ctx.fillStyle = `rgba(${rgb},${.6 + nd.flash * .4})`;
       ctx.fillRect(nd.x - r / 2, nd.y - r / 2, r, r);
-      if (nd.flash > 0) { ctx.strokeStyle = `rgba(0,240,255,${nd.flash * .6})`; ctx.strokeRect(nd.x - 4 - (1 - nd.flash) * 10, nd.y - 4 - (1 - nd.flash) * 10, 8 + (1 - nd.flash) * 20, 8 + (1 - nd.flash) * 20); }
+      if (nd.flash > 0) { ctx.strokeStyle = `rgba(${rgb},${nd.flash * .6})`; ctx.strokeRect(nd.x - 4 - (1 - nd.flash) * 10, nd.y - 4 - (1 - nd.flash) * 10, 8 + (1 - nd.flash) * 20, 8 + (1 - nd.flash) * 20); }
     }
     for (let i = pulses.length - 1; i >= 0; i--) {
       const P = pulses[i]; P.k += P.v * dt;
@@ -495,7 +503,7 @@ footer a:hover{color:var(--text)}
       }
       for (let j = 0; j < 6; j++) {
         const kk = P.k - j * .03; if (kk < 0) continue;
-        ctx.fillStyle = `rgba(${j ? 0 : 220},${j ? 240 : 255},255,${j ? .5 - j * .08 : 1})`;
+        ctx.fillStyle = b.red ? `rgba(255,${j ? 31 : 140},${j ? 75 : 160},${j ? .5 - j * .08 : 1})` : `rgba(${j ? 0 : 220},${j ? 240 : 255},255,${j ? .5 - j * .08 : 1})`;
         const s = j ? 2 : 2.6;
         ctx.fillRect(a.x + (b.x - a.x) * kk - s / 2, a.y + (b.y - a.y) * kk - s / 2, s, s);
       }
@@ -519,7 +527,7 @@ footer a:hover{color:var(--text)}
       ctx.globalAlpha = a;
       ctx.fillStyle = 'rgba(3,8,22,.78)'; ctx.fillRect(x, y - 11, w, 22);
       ctx.strokeStyle = 'rgba(0,240,255,.5)'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y - 10.5, w - 1, 21);
-      ctx.fillStyle = '#00F0FF'; ctx.fillRect(x, y - 11, 2, 22);
+      ctx.fillStyle = c.red ? '#FF1F4B' : '#00F0FF'; ctx.fillRect(x, y - 11, 2, 22);
       ctx.fillStyle = '#EAF6FF'; ctx.fillText(c.text, x + 11, y + 4);
       ctx.beginPath(); ctx.moveTo(c.x, c.y + 18); ctx.lineTo(x, y + 11); ctx.strokeStyle = 'rgba(0,240,255,.35)'; ctx.stroke();
     }
