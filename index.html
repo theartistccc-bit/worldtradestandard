@@ -4,35 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WorldTradeStandard — The Artificial Trading Assistant</title>
-<meta name="description" content="Humanoid AI trading robots living above the clouds. Describe your strategy — the cloud builds, compiles, fixes and deploys it.">
-<meta name="theme-color" content="#050A18">
+<meta name="description" content="An AI trading intelligence that lives in the cloud. Describe your strategy — the cloud builds, compiles, fixes and deploys it.">
+<meta name="theme-color" content="#030816">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --void:#050A18;
-  --navy:#0A1530;
-  --ink:#13254D;
-  --coffee:#6F4E37;
-  --caramel:#C69463;
-  --amber:#F2B872;
-  --terra:#E0866A;
-  --latte:#D9C9B0;
-  --cream:#F3EADB;
-  --text:#F5F0E6;
-  --muted:#A3AEC8;
-  --line:rgba(239,228,210,.14);
-  --glass:rgba(10,21,48,.58);
-  --display:'Fraunces',serif;
-  --body:'Outfit',sans-serif;
-  --mono:'IBM Plex Mono',monospace;
+  --void:#030816;
+  --navy:#071233;
+  --ink:#0C1C45;
+  --cyan:#00F0FF;
+  --blue:#00D1FF;
+  --ice:#7FA8FF;
+  --text:#EAF6FF;
+  --muted:#8EA3C7;
+  --line:rgba(0,240,255,.14);
+  --glass:rgba(7,18,51,.55);
+  --display:'Space Grotesk',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--void);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+body{font-family:var(--body);background:var(--void);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--caramel);color:var(--void)}
+::selection{background:var(--cyan);color:var(--void)}
 
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 main,nav,footer{position:relative;z-index:2}
@@ -40,100 +37,103 @@ main{overflow-x:clip}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  padding:18px clamp(16px,4vw,48px);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(5,10,24,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-.brand{font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
-.brand em{font-style:normal;color:var(--caramel)}
-.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  padding:20px clamp(16px,4vw,48px);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(3,8,22,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.brand i{width:9px;height:9px;border:1.5px solid var(--cyan);transform:rotate(45deg);box-shadow:0 0 10px var(--cyan)}
+.brand em{font-style:normal;color:var(--cyan)}
+.nav-links{display:flex;gap:32px;font-size:14px;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
-.nav-cta{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(243,234,219,.04);white-space:nowrap}
-.nav-cta:hover{border-color:var(--caramel)}
+.nav-cta{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;border:1px solid var(--line);border-radius:4px;white-space:nowrap;transition:border-color .3s,box-shadow .3s}
+.nav-cta:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(0,240,255,.25)}
 
 /* shared */
 .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--latte);display:inline-flex;align-items:center;gap:10px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);animation:pulse 1.8s ease-in-out infinite;flex:none}
-@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:15px;padding:15px 26px;border-radius:999px;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s}
-.btn-cream{background:var(--cream);color:var(--navy);box-shadow:0 10px 40px -8px rgba(198,148,99,.6)}
-.btn-cream:hover{transform:translateY(-2px);box-shadow:0 16px 50px -6px rgba(242,184,114,.75)}
-.btn-ghost{border:1px solid rgba(198,148,99,.6);color:var(--text);background:rgba(111,78,55,.22)}
-.btn-ghost:hover{background:rgba(111,78,55,.45);border-color:var(--amber)}
-.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);border-radius:22px}
-.h-sec{font-family:var(--display);font-weight:400;font-size:clamp(38px,5.6vw,80px);line-height:1;letter-spacing:-.025em}
-.grad{font-style:italic;background:linear-gradient(100deg,var(--cream) 0%,var(--amber) 40%,var(--caramel) 70%,var(--cream) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite;padding-right:.08em}
-@keyframes sheen{to{background-position:-220% 0}}
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s ease-in-out infinite;flex:none}
+@keyframes pulse{50%{opacity:.3}}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:.02em;padding:16px 28px;border-radius:4px;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s}
+.btn-cyan{background:var(--cyan);color:var(--void);box-shadow:0 0 0 1px rgba(0,240,255,.6),0 10px 40px -10px rgba(0,240,255,.7)}
+.btn-cyan:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--cyan),0 16px 50px -8px rgba(0,240,255,.9)}
+.btn-ghost{border:1px solid rgba(0,240,255,.35);color:var(--text);background:rgba(0,240,255,.04)}
+.btn-ghost:hover{border-color:var(--cyan);background:rgba(0,240,255,.1)}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);border-radius:6px}
+.h-sec{font-family:var(--display);font-weight:500;font-size:clamp(36px,5.2vw,76px);line-height:1.02;letter-spacing:-.035em}
+.c{color:var(--cyan);text-shadow:0 0 28px rgba(0,240,255,.45)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 
 /* hero */
-.hero{min-height:100svh;display:flex;align-items:flex-end;padding:120px clamp(16px,4vw,48px) 120px;max-width:1440px;margin:0 auto;position:relative}
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px clamp(16px,4vw,48px) 130px;max-width:1440px;margin:0 auto;position:relative}
 .hero::before{content:"";position:absolute;inset:0 -50vw;z-index:-1;pointer-events:none;
-  background:linear-gradient(90deg,rgba(5,10,24,.86) 0%,rgba(5,10,24,.5) 34%,rgba(5,10,24,0) 56%)}
+  background:linear-gradient(90deg,rgba(3,8,22,.88) 0%,rgba(3,8,22,.55) 32%,rgba(3,8,22,0) 54%)}
 .hero-copy{max-width:600px}
-.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,6.6vw,112px);line-height:.94;letter-spacing:-.035em;margin:22px 0 26px}
-.hero p.lead{font-size:clamp(16px,1.45vw,19px);font-weight:300;color:#D3DAEA;max-width:500px;margin-bottom:34px}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,6.2vw,100px);line-height:.98;letter-spacing:-.045em;margin:26px 0 28px}
+.hero p.lead{font-size:clamp(16px,1.35vw,18px);font-weight:300;color:#C4D3EC;max-width:480px;margin-bottom:38px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.ticker{position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:24px;display:flex;align-items:center;gap:22px;padding:12px 20px;border-radius:999px}
-.ticker ul{display:flex;gap:30px;list-style:none;flex:1;min-width:0;overflow:hidden}
-.ticker li{display:inline-flex;gap:9px;align-items:center;white-space:nowrap;font-family:var(--mono);font-size:12px;animation:feedIn .6s cubic-bezier(.2,.7,.2,1)}
+.meta{display:flex;gap:34px;margin-top:54px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.01em;color:var(--text);font-weight:500;margin-bottom:4px;text-transform:none}
+.ticker{position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:24px;display:flex;align-items:center;gap:22px;padding:12px 20px}
+.ticker .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);display:inline-flex;gap:10px;align-items:center;white-space:nowrap}
+.ticker ul{display:flex;gap:34px;list-style:none;flex:1;min-width:0;overflow:hidden}
+.ticker li{display:inline-flex;gap:10px;align-items:center;white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--muted);animation:feedIn .7s cubic-bezier(.2,.7,.2,1)}
+.ticker li b{color:var(--text);font-weight:500}
 @keyframes feedIn{from{opacity:0;transform:translateX(-14px)}}
-.ticker .who{color:var(--latte)}
-.tag{font-size:10px;letter-spacing:.08em;padding:2px 8px;border-radius:999px;border:1px solid}
-.tag.long{color:var(--amber);border-color:rgba(242,184,114,.5)}
-.tag.short{color:var(--terra);border-color:rgba(224,134,106,.5)}
-.tag.hold{color:var(--latte);border-color:rgba(217,201,176,.4)}
-.ticker .note{font-family:var(--mono);font-size:10px;color:rgba(163,174,200,.7);white-space:nowrap}
+.tag{font-size:10px;letter-spacing:.1em;padding:2px 7px;border:1px solid;border-radius:2px}
+.tag.long{color:var(--cyan);border-color:rgba(0,240,255,.45)}
+.tag.short{color:var(--ice);border-color:rgba(127,168,255,.45)}
+.tag.hold{color:var(--muted);border-color:rgba(142,163,199,.35)}
+.ticker .note{font-family:var(--mono);font-size:10px;color:rgba(142,163,199,.6);white-space:nowrap}
 
 /* manifesto */
-.manifesto{padding:22vh 0 18vh}
-.manifesto .h-sec{font-size:clamp(48px,9vw,150px);max-width:11ch}
-.manifesto .lines{margin-top:48px;display:grid;gap:16px;max-width:640px;margin-left:auto;font-size:clamp(18px,2vw,24px);font-weight:300;color:#DCE2EE}
-.manifesto .lines span{font-family:var(--mono);font-size:12px;color:var(--caramel);letter-spacing:.18em;margin-right:14px}
+.manifesto{padding:24vh 0 18vh}
+.manifesto .h-sec{font-size:clamp(46px,8.6vw,140px);max-width:11ch}
+.manifesto .lines{margin-top:56px;display:grid;gap:18px;max-width:620px;margin-left:auto;font-size:clamp(17px,1.8vw,22px);font-weight:300;color:#C9D7EE}
+.manifesto .lines span{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.2em;margin-right:16px}
 
 /* route */
 .route{padding:14vh 0}
-.route-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:64px}
+.route-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:72px}
 .route-head p{max-width:380px;color:var(--muted)}
 .track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.track::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:2px;background:linear-gradient(90deg,var(--coffee),var(--caramel),var(--amber),var(--cream));opacity:.6}
-.track .runner{position:absolute;top:19px;left:24px;width:12px;height:12px;border-radius:50%;background:var(--cream);box-shadow:0 0 18px 4px var(--amber);animation:run 6s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes run{0%{left:24px}22%,28%{left:calc(33.3% - 6px)}47%,53%{left:calc(66.6% - 14px)}72%,78%{left:calc(100% - 36px)}100%{left:calc(100% - 36px);opacity:0}}
-.stop{position:relative;padding-top:72px}
-.stop .node{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;border:2px solid var(--latte);background:var(--void);display:grid;place-items:center}
-.stop .node::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--caramel);box-shadow:0 0 12px var(--amber)}
-.stop .card{padding:24px}
-.stop .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--caramel)}
-.stop h3{font-family:var(--display);font-size:26px;font-weight:500;margin:8px 0 10px}
+.track::before{content:"";position:absolute;left:20px;right:20px;top:20px;height:1px;background:linear-gradient(90deg,rgba(0,240,255,.1),var(--cyan),rgba(0,240,255,.1))}
+.track .runner{position:absolute;top:16px;left:20px;width:9px;height:9px;background:var(--cyan);box-shadow:0 0 16px 3px var(--cyan);transform:rotate(45deg);animation:run 6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes run{0%{left:20px}22%,28%{left:calc(33.3% - 4px)}47%,53%{left:calc(66.6% - 10px)}72%,78%{left:calc(100% - 30px)}100%{left:calc(100% - 30px);opacity:0}}
+.stop{position:relative;padding-top:62px}
+.stop .node{position:absolute;top:10px;left:10px;width:21px;height:21px;border:1px solid var(--cyan);background:var(--void);transform:rotate(45deg)}
+.stop .card{padding:26px;height:100%}
+.stop .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--cyan)}
+.stop h3{font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;margin:10px 0 10px}
 .stop p{color:var(--muted);font-size:15px}
 
 /* council */
 .council{padding:14vh 0}
-.council .h-sec{margin:18px 0 56px;max-width:14ch}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.cell{padding:34px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
-.cell::after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(198,148,99,.35),transparent 70%);opacity:.5;transition:opacity .35s}
-.cell:hover{transform:translateY(-4px);border-color:rgba(198,148,99,.55)}
+.council .h-sec{margin:20px 0 60px;max-width:14ch}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cell{padding:40px;position:relative;overflow:hidden;background:rgba(5,13,38,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .35s}
+.cell::after{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;transition:opacity .35s}
+.cell:hover{background:rgba(9,22,60,.9)}
 .cell:hover::after{opacity:1}
-.cell svg{width:42px;height:42px;margin-bottom:26px}
-.cell h3{font-family:var(--display);font-size:clamp(24px,2.3vw,30px);font-weight:500;margin-bottom:10px}
+.cell .k{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;display:block;margin-bottom:22px}
+.cell h3{font-family:var(--display);font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.02em;margin-bottom:12px}
 .cell p{color:var(--muted);max-width:42ch}
-.cell .k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--caramel);text-transform:uppercase;display:block;margin-bottom:6px}
 
 /* community */
 .community{padding:18vh 0;text-align:center}
-.community .h-sec{font-size:clamp(46px,8vw,128px);margin:0 auto 26px}
+.community .h-sec{font-size:clamp(44px,7.6vw,120px);margin:0 auto 26px}
 .community p{color:var(--muted);font-size:18px}
-.cities{margin-top:42px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.cities span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(10,21,48,.55)}
+.cities{margin-top:44px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cities span{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:10px 18px;border:1px solid var(--line);border-radius:4px;background:rgba(7,18,51,.55)}
 
 /* final */
 .final{padding:4vh 0 16vh}
-.final .box{padding:clamp(34px,6vw,80px);text-align:center;background:linear-gradient(160deg,rgba(111,78,55,.5),rgba(10,21,48,.75) 60%),var(--glass)}
-.final .h-sec{max-width:15ch;margin:18px auto 22px}
-.final p{color:#D3DAEA;margin-bottom:34px}
+.final .box{padding:clamp(36px,6vw,84px);text-align:center;position:relative;overflow:hidden}
+.final .box::before{content:"";position:absolute;left:50%;top:-60%;width:120%;height:120%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,240,255,.16),transparent);pointer-events:none}
+.final .h-sec{max-width:15ch;margin:22px auto 22px}
+.final p{color:#C4D3EC;margin-bottom:36px}
 
-footer{border-top:1px solid var(--line);background:rgba(5,10,24,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+footer{border-top:1px solid var(--line);background:rgba(3,8,22,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px;font-size:13px;color:var(--muted)}
 footer nav{display:flex;gap:22px}
 footer a:hover{color:var(--text)}
@@ -145,15 +145,15 @@ footer a:hover{color:var(--text)}
 }
 @media (max-width:680px){
   .nav-links{display:none}
-  .brand{font-size:11px;letter-spacing:.14em}
+  .brand{font-size:12px;letter-spacing:.12em}
   .nav-cta{padding:8px 12px;font-size:11px}
-  .hero{padding-top:47vh;padding-bottom:96px}
-  .hero::before{background:linear-gradient(0deg,rgba(5,10,24,.94) 0%,rgba(5,10,24,.7) 50%,rgba(5,10,24,0) 62%)}
-  .hero h1{font-size:13vw}
-  .ticker{border-radius:16px;padding:10px 14px}
-  .ticker > .eyebrow{display:none}
+  .hero{align-items:flex-end;padding-top:46vh;padding-bottom:100px}
+  .hero::before{background:linear-gradient(0deg,rgba(3,8,22,.95) 0%,rgba(3,8,22,.75) 50%,rgba(3,8,22,0) 64%)}
+  .hero h1{font-size:12.4vw}
+  .meta{gap:22px;margin-top:40px}
+  .ticker .lbl{display:none}
   .track,.cards{grid-template-columns:1fr}
-  .cell{padding:26px}
+  .cell{padding:28px}
   .btn{width:100%;justify-content:center}
   footer .wrap{flex-direction:column;text-align:center}
 }
@@ -169,10 +169,10 @@ footer a:hover{color:var(--text)}
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <nav class="nav" id="nav">
-  <a href="#top" class="brand">WorldTrade<em>Standard</em></a>
+  <a href="#top" class="brand"><i></i>WorldTrade<em>Standard</em></a>
   <div class="nav-links">
-    <a href="#route">The Route</a>
-    <a href="#council">The Cloud</a>
+    <a href="#route">How it works</a>
+    <a href="#council">Platform</a>
     <a href="#community">Community</a>
   </div>
   <a href="index-app.html" class="nav-cta">Sign in</a>
@@ -182,26 +182,31 @@ footer a:hover{color:var(--text)}
 
   <section class="hero">
     <div class="hero-copy">
-      <span class="eyebrow"><i class="dot"></i>The council meets above the clouds</span>
-      <h1>The <span class="grad">Artificial</span><br>Trading<br>Assistant</h1>
-      <p class="lead">Up here, gravity is optional. Humanoid AI robots stand on thin air, fish signals out of the market and send every decision into one mind. All you do is describe your strategy in plain words.</p>
+      <span class="eyebrow">Intelligence, uploaded</span>
+      <h1>The <span class="c">Artificial</span><br>Trading Assistant</h1>
+      <p class="lead">An intelligence that lives in the cloud. It reads the market, builds your trading robots and makes decisions around the clock. You describe the strategy in plain words.</p>
       <div class="ctas">
-        <a href="index-app.html" class="btn btn-cream">Enter the cloud →</a>
+        <a href="index-app.html" class="btn btn-cyan">Enter the cloud <span aria-hidden="true">→</span></a>
         <a href="builder.html" class="btn btn-ghost">Build a robot</a>
       </div>
+      <div class="meta">
+        <span><b>Plain words</b>Strategy in</span>
+        <span><b>MQL5</b>Robot out</span>
+        <span><b>24/7</b>In the cloud</span>
+      </div>
     </div>
-    <div class="ticker glass" aria-label="Example robot decisions">
-      <span class="eyebrow" style="font-size:10px"><i class="dot"></i>Council</span>
+    <div class="ticker glass" aria-label="Example decisions">
+      <span class="lbl"><i class="dot"></i>Cloud decisions</span>
       <ul id="feed"></ul>
       <span class="note">Illustrative simulation, not signals</span>
     </div>
   </section>
 
   <section class="manifesto wrap">
-    <h2 class="h-sec rv">The market<br>is <span class="grad">weather.</span></h2>
+    <h2 class="h-sec rv">The market<br>is <span class="c">weather.</span></h2>
     <div class="lines">
-      <p class="rv"><span>01</span>Pressure builds. Fronts collide. Liquidity rains, sometimes upward.</p>
-      <p class="rv"><span>02</span>Our robots live above it, reading every current and deciding in milliseconds.</p>
+      <p class="rv"><span>01</span>Pressure builds. Fronts collide. Liquidity moves.</p>
+      <p class="rv"><span>02</span>Our intelligence lives above it, reading every current and deciding in milliseconds.</p>
       <p class="rv"><span>03</span>You stay on the ground. Calm.</p>
     </div>
   </section>
@@ -209,66 +214,50 @@ footer a:hover{color:var(--text)}
   <section class="route wrap" id="route">
     <div class="route-head">
       <div>
-        <span class="eyebrow rv">The route</span>
-        <h2 class="h-sec rv" style="margin-top:16px">One strategy.<br><span class="grad">Four stops.</span></h2>
+        <span class="eyebrow rv">How it works</span>
+        <h2 class="h-sec rv" style="margin-top:18px">One strategy.<br><span class="c">Four stops.</span></h2>
       </div>
       <p class="rv">Hand us an idea. It travels through the cloud and arrives as a working robot. You never open an editor.</p>
     </div>
     <div class="track">
       <i class="runner" aria-hidden="true"></i>
-      <div class="stop rv"><i class="node"></i><div class="card glass"><span class="num">STOP 01</span><h3>Describe</h3><p>Type your strategy or drop in a file. Plain words are enough.</p></div></div>
-      <div class="stop rv"><i class="node"></i><div class="card glass"><span class="num">STOP 02</span><h3>Build</h3><p>The cloud writes your MQL5 robot, rule by rule.</p></div></div>
-      <div class="stop rv"><i class="node"></i><div class="card glass"><span class="num">STOP 03</span><h3>Compile &amp; fix</h3><p>It compiles, finds its own errors and repairs them before you ever see one.</p></div></div>
-      <div class="stop rv"><i class="node"></i><div class="card glass"><span class="num">STOP 04</span><h3>Deploy</h3><p>Your robot boards your VPS and starts watching the market.</p></div></div>
+      <div class="stop rv"><i class="node"></i><div class="card glass"><span class="num">01</span><h3>Describe</h3><p>Type your strategy or drop in a file. Plain words are enough.</p></div></div>
+      <div class="stop rv"><i class="node"></i><div class="card glass"><span class="num">02</span><h3>Build</h3><p>The cloud writes your MQL5 robot, rule by rule.</p></div></div>
+      <div class="stop rv"><i class="node"></i><div class="card glass"><span class="num">03</span><h3>Compile &amp; fix</h3><p>It compiles, finds its own errors and repairs them before you ever see one.</p></div></div>
+      <div class="stop rv"><i class="node"></i><div class="card glass"><span class="num">04</span><h3>Deploy</h3><p>Your robot boards your VPS and starts watching the market.</p></div></div>
     </div>
   </section>
 
   <section class="council wrap" id="council">
-    <span class="eyebrow rv">Inside the cloud</span>
-    <h2 class="h-sec rv">Intelligence that never <span class="grad">lands.</span></h2>
-    <div class="cards">
-      <article class="cell glass rv">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#D9C9B0" stroke-width="1.6"><circle cx="24" cy="9" r="5"/><path d="M16 18h16l-2 13h-12z"/><path d="M20 24h8" stroke="#F2B872" stroke-width="2.2" stroke-linecap="round"/><path d="M20 31l-2 12M28 31l2 12M16 19l-5 10M32 19l5 10"/></svg>
-        <span class="k">Robot Arena</span><h3>Robots earn their reputation</h3>
-        <p>Verified performance profiles. Every robot proves itself in the open before anyone trusts it.</p>
-      </article>
-      <article class="cell glass rv">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#D9C9B0" stroke-width="1.6"><path d="M8 8l16 10v24"/><path d="M24 42c-4 0-6-3-6-6" stroke="#C69463"/><rect x="21" y="30" width="6" height="9" rx="1" stroke="#F2B872"/><path d="M24 27v3M24 39v3" stroke="#F2B872"/></svg>
-        <span class="k">Missions</span><h3>They fish while you sleep</h3>
-        <p>Named tasks that watch the market and act on your rules, around the clock.</p>
-      </article>
-      <article class="cell glass rv">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#D9C9B0" stroke-width="1.6"><ellipse cx="24" cy="26" rx="14" ry="18"/><rect x="20" y="11" width="8" height="10" stroke="#F2B872"/><path d="M15 30h6M27 30h6" stroke="#F2B872" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <span class="k">Nexus companion</span><h3>One mind that remembers you</h3>
-        <p>It learns your style, keeps your context and speaks first when something matters.</p>
-      </article>
-      <article class="cell glass rv">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#D9C9B0" stroke-width="1.6"><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10" stroke="#F2B872" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="k">Risk shield</span><h3>One switch stops everything</h3>
-        <p>Prop-firm rule checks and an instant kill switch keep every robot inside your limits.</p>
-      </article>
+    <span class="eyebrow rv">The platform</span>
+    <h2 class="h-sec rv">Intelligence that never <span class="c">lands.</span></h2>
+    <div class="cards rv">
+      <article class="cell"><span class="k">01 · Robot Arena</span><h3>Robots earn their reputation</h3><p>Verified performance profiles. Every robot proves itself in the open before anyone trusts it.</p></article>
+      <article class="cell"><span class="k">02 · Missions</span><h3>They work while you sleep</h3><p>Named tasks that watch the market and act on your rules, around the clock.</p></article>
+      <article class="cell"><span class="k">03 · Nexus companion</span><h3>One mind that remembers you</h3><p>It learns your style, keeps your context and speaks first when something matters.</p></article>
+      <article class="cell"><span class="k">04 · Risk shield</span><h3>One switch stops everything</h3><p>Prop-firm rule checks and an instant kill switch keep every robot inside your limits.</p></article>
     </div>
   </section>
 
   <section class="community wrap" id="community">
-    <h2 class="h-sec rv">You are not<br><span class="grad">building</span> alone.</h2>
+    <h2 class="h-sec rv">You are not<br><span class="c">building</span> alone.</h2>
     <p class="rv">Traders. Systems. Community.</p>
     <div class="cities rv"><span>Lagos</span><span>Dubai</span><span>London</span><span>Singapore</span></div>
   </section>
 
   <section class="final wrap">
     <div class="box glass rv">
-      <span class="eyebrow"><i class="dot"></i>Your seat in the cloud</span>
-      <h2 class="h-sec">Hand your strategy to the <span class="grad">cloud.</span></h2>
+      <span class="eyebrow">Your seat in the cloud</span>
+      <h2 class="h-sec">Hand your strategy to the <span class="c">cloud.</span></h2>
       <p>Start with three free builds. No card needed.</p>
-      <a href="index-app.html" class="btn btn-cream">Start free →</a>
+      <a href="index-app.html" class="btn btn-cyan">Start free <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span class="brand">WorldTrade<em>Standard</em></span>
+    <span class="brand"><i></i>WorldTrade<em>Standard</em></span>
     <nav><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Support</a></nav>
     <span>Lagos · Dubai · London · Singapore</span>
   </div>
@@ -282,408 +271,124 @@ footer a:hover{color:var(--text)}
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15 });
+  }), { threshold: .12 });
   document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
 
-  /* ═══ the surreal sky ═══ */
+  /* ═══ scene ═══ */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cv = document.getElementById('sky'), ctx = cv.getContext('2d');
-  const K = { cream:'#F3EADB', latte:'#D9C9B0', caramel:'#C69463', amber:'#F2B872', coffee:'#6F4E37', terra:'#E0866A', ink:'#0A1228' };
-  let W, H, DPR, mobile, hz, t = 0, scroll = 0, doorFlash = 0, eyeFlash = 0, thoughtClock = 0;
+  let W, H, DPR, mobile, t = 0, scroll = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const pick = a => a[Math.floor(Math.random() * a.length)];
-  const circle = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); };
+  const gauss = (a, b) => Math.exp(-(a * a + b * b));
 
-  // clouds: lit cream from above, sinking through coffee into navy
+  /* holographic head: contour rings of light points */
+  const HEAD = (() => {
+    const pts = [], R = 58;
+    for (let i = 1; i < R; i++) {
+      const phi = i / R * Math.PI, n = Math.round(150 * Math.sin(phi)) + 10;
+      for (let j = 0; j < n; j++) {
+        const th = j / n * Math.PI * 2 + (i % 2) * .02;
+        let x = Math.sin(phi) * Math.cos(th), y = Math.cos(phi), z = Math.sin(phi) * Math.sin(th);
+        x *= .74; z *= .86;
+        if (y < -.12) { const k = -.12 - y; x *= 1 - k * .48; z *= 1 - k * .16; }
+        x += Math.sign(x) * .07 * gauss(z / .16, (y - .02) / .17);                      // ears
+        const f = Math.max(0, z / .86);
+        z += f * (.22 * gauss(x / .085, (y + .06) / .17)                                 // nose
+          - .1 * gauss((x - .27) / .12, (y - .13) / .07) - .1 * gauss((x + .27) / .12, (y - .13) / .07) // eye sockets
+          + .05 * gauss(x / .5, (y - .27) / .06)                                         // brow
+          + .05 * gauss(x / .16, (y + .45) / .05)                                        // lips
+          + .05 * gauss(x / .2, (y + .78) / .08));                                       // chin
+        pts.push({ x, y: y * 1.06, z, ph: Math.random(), crown: y > .68 });
+      }
+    }
+    for (let i = 0; i < 16; i++) {                                                       // neck + shoulders hint
+      const y = -.86 - i * .05, r = .32 + Math.max(0, i - 9) * .06, n = 64 + i * 4;
+      for (let j = 0; j < n; j++) { const th = j / n * Math.PI * 2; pts.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r * 1.05 - .08, ph: Math.random(), neck: true }); }
+    }
+    for (const sd of [-1, 1]) for (let k = 0; k < 46; k++) {                             // eyes
+      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random());
+      pts.push({ x: sd * .27 + Math.cos(a) * r * .07, y: .14 + Math.sin(a) * r * .022, z: .78, ph: Math.random(), eye: true });
+    }
+    return pts;
+  })();
+
   function makeCloud(w, h) {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const g = c.getContext('2d');
-    const n = 22 + Math.floor(Math.random() * 10);
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < 26; i++) {
       const fx = .1 + .8 * Math.random(), cx = w * fx, edge = 1 - Math.abs(fx - .5) * 1.3;
       const r = h * rnd(.2, .42) * edge, cy = h * .66 - r * rnd(.1, .7);
       const rg = g.createRadialGradient(cx, cy, 0, cx, cy, r);
-      rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(.55, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+      rg.addColorStop(0, 'rgba(255,255,255,.9)'); rg.addColorStop(.55, 'rgba(255,255,255,.45)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
     }
     g.globalCompositeOperation = 'source-atop';
     const lg = g.createLinearGradient(0, 0, 0, h);
-    lg.addColorStop(0, '#FFF9F0'); lg.addColorStop(.36, '#E9DECF'); lg.addColorStop(.64, '#9C8676'); lg.addColorStop(1, '#1A2546');
+    lg.addColorStop(0, '#1C2C57'); lg.addColorStop(.55, '#0E1C42'); lg.addColorStop(.85, '#0B3560'); lg.addColorStop(1, '#0E6C93');
     g.fillStyle = lg; g.fillRect(0, 0, w, h);
     return c;
   }
   const sprites = Array.from({ length: 6 }, () => makeCloud(640, 280));
-  const puff = makeCloud(240, 110);
 
-  let head, islands, robots, door, layers, stars, rise, pulses, chips, glints, moons;
-  const NAMES = ['AURA-7', 'NIMBUS-3', 'CIRRUS-9', 'STRATO-1'];
+  const grain = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 160;
+    const g = c.getContext('2d'), d = g.createImageData(160, 160);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0); return c;
+  })();
+  let grainPat;
+
   const SYMS = ['EURUSD', 'XAUUSD', 'GBPJPY', 'US30', 'NAS100', 'BTCUSD', 'USDJPY'];
   const ACTS = [['LONG', 'long'], ['SHORT', 'short'], ['HOLD', 'hold'], ['TRAIL SL', 'hold'], ['SCALE OUT', 'short'], ['HEDGE', 'hold']];
-
-  function makeIsland(fx, fy, fw) {
-    const w = W * fw, pts = [], n = 10;
-    let tip = { x: 0, d: 0 };
-    for (let i = 0; i <= n; i++) {
-      const u = i / n, d = w * .8 * Math.pow(Math.sin(Math.PI * u), 1.5) * (i % 2 ? rnd(.7, .9) : rnd(.95, 1.1));
-      const p = { x: (u - .5) * w * .9, d }; pts.push(p); if (d > tip.d) tip = p;
-    }
-    return { x: W * fx, y: H * fy, w, pts, tip, ph: rnd(0, 6), img: pick(sprites), cy: H * fy };
-  }
+  let hx, hy, hs, layers, stars, nodes, edges, pulses, chips;
 
   function build() {
     DPR = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight; mobile = W < 680;
     cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    grainPat = ctx.createPattern(grain, 'repeat');
     const m = Math.min(W, H);
-    hz = H * (mobile ? .42 : .72);
-    head = mobile ? { x: W * .54, s: m * .19 } : { x: W * .655, s: m * .26 };
-    head.y = hz - head.s * .95;
-    const candles = () => { let v = .5; return Array.from({ length: 9 }, () => { const o = v; v = Math.min(.9, Math.max(.1, v + rnd(-.18, .18))); return { o, c: v, h: Math.max(o, v) + rnd(0, .08), l: Math.min(o, v) - rnd(0, .08) }; }); };
-    head.traders = Array.from({ length: mobile ? 2 : 3 }, () => ({ charts: [candles(), candles()], ph: rnd(0, 6) }));
+    if (mobile) { hx = W * .5; hy = H * .27; hs = m * .3; }
+    else { hx = W * .69; hy = H * .55; hs = m * .38; }
 
-    if (mobile) {
-      islands = [makeIsland(.84, .22, .24), makeIsland(.17, .13, .2)];
-      robots = [
-        { role: 'oracle', isl: 0, h: H * .11, armor: 'caramel' },
-        { role: 'inverted', isl: 1, h: H * .085, armor: 'steel' },
-        { role: 'walker', h: H * .055, fx: .2, armor: 'cream' },
-      ];
-      door = { x: W * .1, h: H * .07 };
-      moons = [];
-    } else {
-      islands = [makeIsland(.895, .38, .12), makeIsland(.515, .15, .085), makeIsland(.885, .56, .075)];
-      robots = [
-        { role: 'oracle', isl: 0, h: H * .19, armor: 'caramel' },
-        { role: 'inverted', isl: 1, h: H * .13, armor: 'steel' },
-        { role: 'fisher', isl: 2, h: H * .12, armor: 'coffee' },
-        { role: 'walker', h: H * .085, fx: .565, armor: 'cream' },
-      ];
-      door = { x: W * .53, h: H * .11 };
-      moons = [{ x: W * .2, y: H * .16, r: m * .034 }, { x: W * .255, y: H * .115, r: m * .013 }];
-    }
-    robots.forEach((r, i) => { r.name = NAMES[i]; r.flash = 0; r.ph = rnd(0, 6); });
-
+    const cloud = (sc, y, a, v) => { const w = Math.min(W * .5, 820) * sc * rnd(.8, 1.2); return { img: pick(sprites), w, h: w * .44, x: rnd(-w * .5, W), y, a, v: v * rnd(.7, 1.3) }; };
     layers = {
-      mid:  Array.from({ length: mobile ? 3 : 4 }, () => cloud(.9, H * rnd(.12, hz / H - .2), .35, 7)),
-      bank: Array.from({ length: mobile ? 6 : 9 }, (_, i) => { const c = cloud(.72, hz - H * rnd(.0, .07), .95, 10); c.x = i / (mobile ? 6 : 9) * (W + c.w) - c.w * .6; return c; }),
-      mist: Array.from({ length: mobile ? 2 : 4 }, () => cloud(1.25, rnd(hz + H * .02, H * .98), .28, 16)),
+      high: Array.from({ length: 5 }, () => cloud(.9, rnd(H * .08, H * .42), .5, 5)),
+      bank: Array.from({ length: mobile ? 5 : 8 }, (_, i) => { const c = cloud(.85, hy + hs * rnd(1.05, 1.35), .95, 9); c.x = i / (mobile ? 5 : 8) * (W + c.w) - c.w * .6; return c; }),
+      low: Array.from({ length: 4 }, () => cloud(1.3, rnd(H * .78, H * 1.05), .75, 14)),
     };
-    stars = Array.from({ length: mobile ? 60 : 140 }, () => ({ x: rnd(0, W), y: rnd(0, hz * .9), r: rnd(.3, 1.3), ph: rnd(0, 6) }));
-    rise = Array.from({ length: mobile ? 16 : 36 }, () => newDrop(true));
-    glints = Array.from({ length: mobile ? 26 : 60 }, () => ({ x: rnd(0, W), y: rnd(hz + 4, H), w: rnd(8, 46), ph: rnd(0, 6) }));
-    chips = []; pulses = [];
-    robots.forEach((r, i) => pulses.push({ ri: i, dir: 'in', k: rnd(0, .8), v: rnd(.2, .32) }));
-  }
-  function cloud(scale, y, a, v) {
-    const w = Math.min(W * .42, 760) * scale * rnd(.8, 1.2);
-    return { img: pick(sprites), w, h: w * .44, x: rnd(-w * .5, W), y, a, v: v * rnd(.7, 1.3) };
-  }
-  function newDrop(init) {
-    return { x: rnd(0, W), y: init ? rnd(0, hz) : hz - rnd(0, 20), v: rnd(22, 60), len: rnd(24, 90), glyph: Math.random() < .35 ? String(Math.floor(rnd(0, 10))) : null };
-  }
+    stars = Array.from({ length: mobile ? 50 : 110 }, () => ({ x: rnd(0, W), y: rnd(0, H * .7), r: rnd(.4, 1.2), ph: rnd(0, 6) }));
 
-  /* ─── armoured mech humanoid (front facing; pose = absolute limb angles, 0 = straight down) ─── */
-  const ARMOR = {
-    caramel: ['#EBC08C', '#C69463', '#6F4A2E'],
-    steel:   ['#9FB0CF', '#4E6290', '#1C2848'],
-    coffee:  ['#B98A63', '#7A5236', '#3A261A'],
-    cream:   ['#FFF6E8', '#D9C9B0', '#8C7A62'],
-  };
-  function humanoid(x, y, h, P, flip, glow, armor) {
-    const A = ARMOR[armor || 'caramel'], OUT = K.ink, MECH = '#141B2D', STEEL = '#5B6A8A';
-    ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(1, -1);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    const ag = ctx.createLinearGradient(-h * .2, -h * .5, h * .2, h * .3);
-    ag.addColorStop(0, A[0]); ag.addColorStop(.5, A[1]); ag.addColorStop(1, A[2]);
-    const seg = (p, a, l) => [p[0] + Math.sin(a) * l, p[1] + Math.cos(a) * l];
-    const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
-    const poly = (pts, fill) => {
-      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) ctx.lineTo(p[0], p[1]); ctx.closePath();
-      ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 1.3; ctx.stroke();
-    };
-    const plate = (a, b, w0, w1, fill) => {
-      const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
-      poly([[a[0] + nx * w0 / 2, a[1] + ny * w0 / 2], [b[0] + nx * w1 / 2, b[1] + ny * w1 / 2], [b[0] - nx * w1 / 2, b[1] - ny * w1 / 2], [a[0] - nx * w0 / 2, a[1] - ny * w0 / 2]], fill);
-      ctx.strokeStyle = 'rgba(255,246,232,.35)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(a[0] + nx * w0 * .3, a[1] + ny * w0 * .3); ctx.lineTo(b[0] + nx * w1 * .3, b[1] + ny * w1 * .3); ctx.stroke();
-    };
-    const rod = (a, b, w) => { ctx.strokeStyle = MECH; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      ctx.strokeStyle = STEEL; ctx.lineWidth = Math.max(1, w * .3); ctx.stroke(); };
-    const gear = (p, r) => {
-      ctx.setLineDash([r * .5, r * .45]); ctx.strokeStyle = '#3A4766'; ctx.lineWidth = r * .45;
-      ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#8C97AE'; ctx.beginPath(); ctx.arc(p[0], p[1], r * .85, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = K.caramel; ctx.beginPath(); ctx.arc(p[0], p[1], r * .35, 0, Math.PI * 2); ctx.fill();
-    };
-    const leg = (hip, a1, a2) => {
-      const knee = seg(hip, a1, h * .23), foot = seg(knee, a2, h * .25);
-      rod(hip, knee, h * .05); rod(knee, foot, h * .045);
-      plate(lerp(hip, knee, .08), lerp(hip, knee, .85), h * .09, h * .07, STEEL);
-      plate(lerp(knee, foot, .12), lerp(knee, foot, .92), h * .105, h * .075, ag);
-      gear(knee, h * .034);
-      const f = foot, s = Math.sign(Math.sin(a2)) || 1;
-      poly([[f[0] - h * .055, f[1] - h * .03], [f[0] + h * .055, f[1] - h * .03], [f[0] + h * .075 * (s > 0 ? 1.2 : 1), f[1] + h * .035], [f[0] - h * .075 * (s < 0 ? 1.2 : 1), f[1] + h * .035]], A[2]);
-    };
-    const arm = (sd, a1, a2) => {
-      const S = [sd * h * .15, -h * .3], el = seg(S, a1, h * .16), hd = seg(el, a2, h * .17);
-      rod(S, el, h * .045);
-      plate(lerp(S, el, .25), lerp(S, el, .9), h * .055, h * .045, STEEL);
-      gear(el, h * .03);
-      plate(lerp(el, hd, .1), lerp(el, hd, .88), h * .075, h * .095, ag);
-      ctx.save(); ctx.translate(hd[0], hd[1]); ctx.rotate(-a2);
-      poly([[-h * .032, -h * .01], [h * .032, -h * .01], [h * .028, h * .05], [-h * .028, h * .05]], '#5B667F');
-      ctx.restore();
-      return hd;
-    };
-
-    leg([-h * .06, 0], P.lt, P.ls);
-    leg([h * .06, 0], P.rt, P.rs);
-    // pelvis + exposed abdomen machinery
-    poly([[-h * .095, -h * .03], [h * .095, -h * .03], [h * .07, h * .06], [-h * .07, h * .06]], STEEL);
-    ctx.fillStyle = MECH; ctx.fillRect(-h * .065, -h * .17, h * .13, h * .15);
-    ctx.strokeStyle = STEEL; ctx.lineWidth = 1;
-    for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-h * .05, -h * (.15 - k * .033)); ctx.lineTo(h * .05, -h * (.15 - k * .033)); ctx.stroke(); }
-    gear([-h * .045, -h * .09], h * .02); gear([h * .045, -h * .09], h * .02);
-    // chest
-    poly([[-h * .18, -h * .335], [h * .18, -h * .335], [h * .13, -h * .17], [h * .05, -h * .14], [-h * .05, -h * .14], [-h * .13, -h * .17]], ag);
-    ctx.strokeStyle = 'rgba(10,18,40,.55)'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(0, -h * .33); ctx.lineTo(0, -h * .145);
-    for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { ctx.moveTo(sd * h * .07, -h * (.29 - k * .025)); ctx.lineTo(sd * h * .13, -h * (.29 - k * .025)); }
-    ctx.stroke();
-    ctx.shadowColor = '#00E5FF'; ctx.shadowBlur = 10 + glow * 20;
-    ctx.fillStyle = `rgba(0,229,255,${.75 + glow * .25})`; ctx.beginPath(); ctx.arc(0, -h * .235, h * .024, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-    // collar + helmet
-    ctx.fillStyle = MECH; ctx.fillRect(-h * .045, -h * .37, h * .09, h * .045);
-    ctx.save(); ctx.translate(0, -h * .36); ctx.rotate(P.ht || 0);
-    poly([[-h * .045, -h * .1], [-h * .072, -h * .14], [-h * .03, -h * .108]], STEEL);
-    poly([[h * .045, -h * .1], [h * .072, -h * .14], [h * .03, -h * .108]], STEEL);
-    poly([[-h * .05, -h * .108], [h * .05, -h * .108], [h * .056, -h * .03], [h * .03, 0], [-h * .03, 0], [-h * .056, -h * .03]], ag);
-    poly([[-h * .036, -h * .082], [h * .036, -h * .082], [h * .032, -h * .02], [-h * .032, -h * .02]], MECH);
-    ctx.shadowColor = '#00E5FF'; ctx.shadowBlur = 8 + glow * 16; ctx.fillStyle = '#7DF4FF';
-    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * h * .017, -h * .062, h * .011, h * .007, sd * .25, 0, Math.PI * 2); ctx.fill(); }
-    ctx.shadowBlur = 0; ctx.strokeStyle = STEEL; ctx.lineWidth = 1;
-    ctx.beginPath(); for (let k = -2; k <= 2; k++) { ctx.moveTo(k * h * .008, -h * .042); ctx.lineTo(k * h * .008, -h * .026); } ctx.stroke();
-    ctx.restore();
-    // arms + shoulder pauldrons
-    const hL = arm(-1, P.lu, P.ll), hR = arm(1, P.ru, P.rl);
-    for (const sd of [-1, 1]) {
-      ctx.save(); ctx.translate(sd * h * .165, -h * .315); ctx.rotate(sd * .28);
-      ctx.beginPath(); ctx.ellipse(0, 0, h * .075, h * .05, 0, Math.PI, 0); ctx.lineTo(h * .07, h * .02); ctx.lineTo(-h * .07, h * .02); ctx.closePath();
-      ctx.fillStyle = ag; ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 1.3; ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,246,232,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-h * .05, -h * .015); ctx.lineTo(h * .05, -h * .015); ctx.stroke();
-      ctx.restore();
+    // the cloud network: nodes floating above the head
+    const n = mobile ? 14 : 24;
+    nodes = Array.from({ length: n }, () => ({
+      x: mobile ? rnd(.06, .94) * W : rnd(.46, .98) * W,
+      y: mobile ? rnd(.06, .22) * H : rnd(.08, .36) * H,
+      vx: rnd(-5, 5), vy: rnd(-3, 3), ph: rnd(0, 6), flash: 0,
+    }));
+    edges = [];
+    const maxD = mobile ? 130 : 210;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      if (Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y) < maxD) edges.push([i, j]);
     }
-    ctx.restore();
-    const wp = p => ({ x: x + p[0], y: y + (flip ? -p[1] : p[1]) });
-    return { hL: wp(hL), hR: wp(hR), head: wp([0, -h * .43]) };
+    pulses = []; chips = [];
+    for (let i = 0; i < 6 && edges.length; i++) pulses.push(newPulse());
   }
-  function rr(x, y, w, h, r) {
-    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-  }
-
-  function drawIsland(I) {
-    const { x, w } = I, y = I.cy;
-    ctx.save(); ctx.translate(x, y);
-    ctx.beginPath(); ctx.moveTo(I.pts[0].x, 0);
-    for (const p of I.pts) ctx.lineTo(p.x, p.d);
-    ctx.closePath();
-    const g = ctx.createLinearGradient(0, 0, 0, w * .85);
-    g.addColorStop(0, '#9A7150'); g.addColorStop(.45, '#5A3E2B'); g.addColorStop(1, '#1E140D');
-    ctx.fillStyle = g; ctx.fill();
-    ctx.save(); ctx.clip();
-    ctx.strokeStyle = 'rgba(243,234,219,.09)'; ctx.lineWidth = 1;
-    for (let k = 1; k < 5; k++) { ctx.beginPath(); ctx.moveTo(-w, w * .12 * k); ctx.lineTo(w, w * .12 * k + w * .04); ctx.stroke(); }
-    const rim = ctx.createLinearGradient(-w * .45, 0, w * .45, 0);
-    rim.addColorStop(0, 'rgba(5,10,24,.5)'); rim.addColorStop(.6, 'rgba(5,10,24,0)'); rim.addColorStop(1, 'rgba(242,184,114,.25)');
-    ctx.fillStyle = rim; ctx.fillRect(-w, 0, w * 2, w);
-    ctx.restore();
-    // a few roots / stones drifting under the tip
-    ctx.fillStyle = '#3A281B';
-    circle(I.tip.x - w * .08, I.tip.d + w * .1 + Math.sin(t + I.ph) * 3, w * .025); ctx.fill();
-    circle(I.tip.x + w * .05, I.tip.d + w * .2 + Math.sin(t * 1.3 + I.ph) * 4, w * .014); ctx.fill();
-    ctx.drawImage(I.img, -w * .85, -w * .42, w * 1.7, w * .62);
-    ctx.restore();
-  }
-
-  function robotState(r) {
-    const I = islands[r.isl], h = r.h, sw = Math.sin(t * 1.1 + r.ph);
-    if (r.role === 'oracle') {
-      const P = { lt: -.06, ls: -.03, rt: .07, rs: .03, lu: -.18, ll: -.08, ru: Math.PI - .38 + sw * .05, rl: Math.PI - .12 + sw * .06, ht: -.08 };
-      return { x: I.x - I.w * .05, y: I.cy - I.w * .17 - h * .5 + Math.sin(t * 2 + r.ph) * 1.2, P, flip: false };
-    }
-    if (r.role === 'inverted') {
-      const P = { lt: -.05, ls: -.02, rt: .05, rs: .02, lu: -.55 - sw * .12, ll: -.35, ru: .55 + sw * .12, rl: .35, ht: .12 * sw };
-      return { x: I.x + I.tip.x, y: I.cy + I.tip.d + h * .5, P, flip: true };
-    }
-    if (r.role === 'fisher') {
-      const P = { lt: -Math.PI / 2 + .12, ls: -.12 + Math.sin(t * 1.4 + r.ph) * .18, rt: -Math.PI / 2 + .28, rs: .06 + Math.sin(t * 1.4 + r.ph + 1.2) * .18,
-        lu: -1.0, ll: -1.95, ru: .3, rl: .12, ht: -.15 };
-      return { x: I.x - I.w * .36, y: I.cy - I.w * .15, P, flip: false };
-    }
-    // walker on the mirror sea, reaching for the door
-    const P = { lt: -.2, ls: -.08, rt: .22, rs: .12, lu: -1.15 + sw * .05, ll: -1.45, ru: .25, rl: .1, ht: -.12 };
-    return { x: W * r.fx, y: hz - h * .5 - 1, P, flip: false };
-  }
-
-  function skullPath(cx, cy, s) {
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - s);
-    ctx.bezierCurveTo(cx + s * .5, cy - s, cx + s * .76, cy - s * .62, cx + s * .74, cy - s * .12);
-    ctx.bezierCurveTo(cx + s * .72, cy + s * .3, cx + s * .62, cy + s * .58, cx + s * .4, cy + s * .82);
-    ctx.bezierCurveTo(cx + s * .24, cy + s * .98, cx + s * .1, cy + s * 1.02, cx, cy + s * 1.02);
-    ctx.bezierCurveTo(cx - s * .1, cy + s * 1.02, cx - s * .24, cy + s * .98, cx - s * .4, cy + s * .82);
-    ctx.bezierCurveTo(cx - s * .62, cy + s * .58, cx - s * .72, cy + s * .3, cx - s * .74, cy - s * .12);
-    ctx.bezierCurveTo(cx - s * .76, cy - s * .62, cx - s * .5, cy - s, cx, cy - s);
-    ctx.closePath();
-  }
-  function skullFill(cx, cy, s) {
-    const sg = ctx.createRadialGradient(cx - s * .3, cy - s * .45, s * .05, cx, cy, s * 1.15);
-    sg.addColorStop(0, '#F8F0E4'); sg.addColorStop(.42, '#D6C8B3'); sg.addColorStop(.78, '#5F6888'); sg.addColorStop(1, '#17223F');
-    return sg;
-  }
-  // a trader seen from behind, at a desk with two glowing chart monitors
-  function trader(x, y, u, T) {
-    const lit = .75 + doorFlash * .25;
-    ctx.fillStyle = '#4A3323'; ctx.fillRect(x - u * .62, y - u * .3, u * 1.24, u * .04);
-    ctx.fillStyle = '#24180F'; ctx.fillRect(x - u * .55, y - u * .26, u * .05, u * .3); ctx.fillRect(x + u * .5, y - u * .26, u * .05, u * .3);
-    T.charts.forEach((ch, m) => {
-      const mx = x + (m ? u * .04 : -u * .56), my = y - u * .68, mw = u * .52, mh = u * .34;
-      ctx.fillStyle = '#0A1228'; ctx.fillRect(mx - 2, my - 2, mw + 4, mh + 4);
-      const sg = ctx.createLinearGradient(0, my, 0, my + mh); sg.addColorStop(0, '#0E2247'); sg.addColorStop(1, '#091631');
-      ctx.fillStyle = sg; ctx.fillRect(mx, my, mw, mh);
-      const n = ch.length, bw = mw / n;
-      ch.forEach((c, i) => {
-        const up = c.c > c.o, hi = Math.max(c.o, c.c), lo = Math.min(c.o, c.c);
-        const bx = mx + i * bw + bw * .5, y0 = my + mh * .12, sc = mh * .76;
-        ctx.strokeStyle = ctx.fillStyle = up ? `rgba(0,229,255,${lit})` : `rgba(242,184,114,${lit})`;
-        ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx, y0 + (1 - c.h) * sc); ctx.lineTo(bx, y0 + (1 - c.l) * sc); ctx.stroke();
-        ctx.fillRect(bx - bw * .3, y0 + (1 - hi) * sc, bw * .6, Math.max(1, (hi - lo) * sc));
-      });
-      ctx.fillStyle = '#24180F'; ctx.fillRect(mx + mw / 2 - u * .02, my + mh + 2, u * .04, u * .06);
-      const gl = ctx.createRadialGradient(mx + mw / 2, my + mh / 2, 0, mx + mw / 2, my + mh / 2, mw);
-      gl.addColorStop(0, `rgba(0,229,255,${.12 + doorFlash * .12})`); gl.addColorStop(1, 'rgba(0,229,255,0)');
-      ctx.fillStyle = gl; ctx.fillRect(mx - mw / 2, my - mh, mw * 2, mh * 3);
-    });
-    // chair + seated trader, from behind, rim-lit by the screens
-    const bob = Math.sin(t * 1.5 + T.ph) * u * .012, lean = Math.sin(t * .7 + T.ph) * u * .02;
-    ctx.fillStyle = '#1A120C'; rr(x - u * .2, y - u * .14, u * .4, u * .42, u * .06); ctx.fill();
-    ctx.fillStyle = '#0D0A0F';
-    ctx.beginPath(); ctx.moveTo(x - u * .24 + lean, y - u * .03); ctx.quadraticCurveTo(x - u * .22 + lean, y - u * .3 + bob, x + lean, y - u * .31 + bob);
-    ctx.quadraticCurveTo(x + u * .22 + lean, y - u * .3 + bob, x + u * .24 + lean, y - u * .03); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.arc(x + lean * 1.3, y - u * .4 + bob, u * .09, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,229,255,.55)'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.arc(x + lean * 1.3, y - u * .4 + bob, u * .09, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x - u * .22 + lean, y - u * .2 + bob); ctx.quadraticCurveTo(x - u * .18 + lean, y - u * .3 + bob, x + lean, y - u * .31 + bob);
-    ctx.quadraticCurveTo(x + u * .18 + lean, y - u * .3 + bob, x + u * .22 + lean, y - u * .2 + bob); ctx.stroke();
-  }
-
-  function drawHead() {
-    const { x: cx, y: cy, s } = head, cutY = cy - s * .22;
-    const au = ctx.createRadialGradient(cx, cy, s * .3, cx, cy, s * 1.9);
-    au.addColorStop(0, 'rgba(198,148,99,.22)'); au.addColorStop(1, 'rgba(198,148,99,0)');
-    ctx.fillStyle = au; ctx.fillRect(cx - s * 2, cy - s * 2, s * 4, s * 4);
-    // a beam of trading light rising out of the open head
-    const bm = ctx.createLinearGradient(0, cutY, 0, 0);
-    bm.addColorStop(0, `rgba(242,184,114,${.2 + doorFlash * .2})`); bm.addColorStop(1, 'rgba(242,184,114,0)');
-    ctx.fillStyle = bm; ctx.beginPath(); ctx.moveTo(cx - s * .55, cutY); ctx.lineTo(cx + s * .55, cutY); ctx.lineTo(cx + s * .9, 0); ctx.lineTo(cx - s * .9, 0); ctx.closePath(); ctx.fill();
-    // ears
-    for (const sd of [-1, 1]) {
-      const ex = cx + sd * .7 * s, ey = cy - .02 * s;
-      const eg = ctx.createRadialGradient(ex - s * .04, ey - s * .05, 0, ex, ey, s * .16);
-      eg.addColorStop(0, '#E2B582'); eg.addColorStop(1, '#5A3E2B');
-      ctx.fillStyle = eg; circle(ex, ey, s * .15); ctx.fill();
-      ctx.strokeStyle = 'rgba(248,244,236,.35)'; ctx.lineWidth = 1.2; circle(ex, ey, s * .09); ctx.stroke();
-    }
-    // lower face (below the cut)
-    ctx.save(); ctx.beginPath(); ctx.rect(cx - s * 2, cutY, s * 4, s * 3); ctx.clip();
-    skullPath(cx, cy, s); ctx.fillStyle = skullFill(cx, cy, s); ctx.fill();
-    ctx.save(); skullPath(cx, cy, s); ctx.clip();
-    ctx.strokeStyle = 'rgba(10,18,40,.35)'; ctx.lineWidth = 1.5; ctx.beginPath();
-    ctx.moveTo(cx, cutY); ctx.lineTo(cx, cy + s);
-    ctx.moveTo(cx - s * .55, cy + s * .05); ctx.quadraticCurveTo(cx - s * .36, cy + s * .55, cx - s * .08, cy + s * .76);
-    ctx.moveTo(cx + s * .55, cy + s * .05); ctx.quadraticCurveTo(cx + s * .36, cy + s * .55, cx + s * .08, cy + s * .76);
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(10,18,40,.55)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cx - s * .15, cy + s * .5); ctx.quadraticCurveTo(cx, cy + s * .53, cx + s * .15, cy + s * .5); ctx.stroke();
-    ctx.restore(); ctx.restore();
-    // eyes
-    const eg = .55 + Math.sin(t * 1.2) * .12 + eyeFlash * .45;
-    for (const sd of [-1, 1]) {
-      const ex = cx + sd * .27 * s, ey = cy + .08 * s;
-      ctx.beginPath(); ctx.moveTo(ex - s * .16, ey); ctx.quadraticCurveTo(ex, ey - s * .07, ex + s * .16, ey);
-      ctx.quadraticCurveTo(ex, ey + s * .05, ex - s * .16, ey); ctx.fillStyle = K.ink; ctx.fill();
-      ctx.shadowColor = K.amber; ctx.shadowBlur = 12 + eg * 22; ctx.strokeStyle = `rgba(242,184,114,${Math.min(1, eg)})`;
-      ctx.lineWidth = Math.max(2, s * .02); ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(ex - s * .1, ey - s * .005); ctx.lineTo(ex + s * .1, ey - s * .005); ctx.stroke(); ctx.shadowBlur = 0;
-    }
-    // the open cranium: a trading floor inside the mind
-    ctx.save(); ctx.beginPath(); ctx.rect(cx - s * 2, cy - s * 2, s * 4, cutY - (cy - s * 2)); ctx.clip();
-    skullPath(cx, cy, s); ctx.clip();
-    const wall = ctx.createLinearGradient(0, cy - s, 0, cutY);
-    wall.addColorStop(0, '#120C09'); wall.addColorStop(.7, '#3A281B'); wall.addColorStop(1, '#5A3E2B');
-    ctx.fillStyle = wall; ctx.fillRect(cx - s, cy - s, s * 2, cutY - cy + s);
-    ctx.strokeStyle = 'rgba(242,184,114,.08)'; ctx.lineWidth = 1;
-    for (let k = -6; k <= 6; k++) { ctx.beginPath(); ctx.moveTo(cx + k * s * .06, cutY - s * .12); ctx.lineTo(cx + k * s * .2, cutY + 2); ctx.stroke(); }
-    head.traders.forEach((T, i) => {
-      const lx = cx + (i - (head.traders.length - 1) / 2) * s * .44;
-      ctx.strokeStyle = 'rgba(243,234,219,.25)'; ctx.beginPath(); ctx.moveTo(lx, cy - s); ctx.lineTo(lx, cy - s * .82); ctx.stroke();
-      ctx.shadowColor = K.amber; ctx.shadowBlur = 12; ctx.fillStyle = K.amber; circle(lx, cy - s * .8, s * .018); ctx.fill(); ctx.shadowBlur = 0;
-    });
-    const u = s * .34;
-    head.traders.forEach((T, i) => trader(cx + (i - (head.traders.length - 1) / 2) * s * .44, cutY - u * .3, u, T));
-    ctx.restore();
-    // rim of the cut shell
-    const rx = s * .74;
-    ctx.strokeStyle = '#EFE4D2'; ctx.lineWidth = Math.max(2, s * .028);
-    ctx.beginPath(); ctx.ellipse(cx, cutY, rx, s * .07, 0, 0, Math.PI); ctx.stroke();
-    ctx.strokeStyle = 'rgba(239,228,210,.35)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.ellipse(cx, cutY, rx, s * .07, 0, Math.PI, Math.PI * 2); ctx.stroke();
-    // the lifted skull cap, floating open on a hinge
-    const lift = s * (.14 + Math.sin(t * .8) * .025), ang = .74 + Math.sin(t * .8) * .04;
-    ctx.save();
-    ctx.translate(cx + rx, cutY - lift); ctx.rotate(ang); ctx.translate(-(cx + rx), -cutY);
-    ctx.save(); ctx.beginPath(); ctx.rect(cx - s * 2, cy - s * 2, s * 4, cutY - (cy - s * 2)); ctx.clip();
-    skullPath(cx, cy, s); ctx.fillStyle = skullFill(cx, cy, s); ctx.fill();
-    ctx.strokeStyle = 'rgba(10,18,40,.35)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(cx - s * .62, cutY + s * .02); ctx.quadraticCurveTo(cx, cy - s * .55, cx + s * .62, cutY + s * .02); ctx.stroke();
-    ctx.restore();
-    ctx.fillStyle = '#2A1D14'; ctx.beginPath(); ctx.ellipse(cx, cutY, rx, s * .07, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#EFE4D2'; ctx.lineWidth = Math.max(2, s * .028); ctx.stroke();
-    ctx.restore();
-  }
-  const doorPoint = () => ({ x: head.x, y: head.y - head.s * .7 });
-
-  function drawSeaDoor() {
-    const h = door.h, w = h * .5, x = door.x - w / 2, y = hz - h;
-    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-    const g = ctx.createLinearGradient(0, y, 0, y + h);
-    g.addColorStop(0, '#E7BE86'); g.addColorStop(.7, '#FBF0DF'); g.addColorStop(.71, '#9DB4D6'); g.addColorStop(1, '#6C88B3');
-    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
-    ctx.drawImage(puff, x - w * .3 + Math.sin(t * .4) * w * .3, y + h * .3, w * 1.3, h * .3);
-    ctx.restore();
-    ctx.strokeStyle = K.cream; ctx.lineWidth = Math.max(2, h * .03); ctx.strokeRect(x, y, w, h);
-    ctx.beginPath(); ctx.moveTo(x + w, y); ctx.lineTo(x + w + w * .55, y + h * .06); ctx.lineTo(x + w + w * .55, y + h * .98); ctx.lineTo(x + w, y + h); ctx.closePath();
-    ctx.fillStyle = '#5A3E2B'; ctx.fill(); ctx.strokeStyle = '#2A1D14'; ctx.lineWidth = 1.5; ctx.stroke();
-    const gl = ctx.createRadialGradient(door.x, hz - h * .4, 0, door.x, hz - h * .4, h);
-    gl.addColorStop(0, 'rgba(242,184,114,.25)'); gl.addColorStop(1, 'rgba(242,184,114,0)');
-    ctx.fillStyle = gl; ctx.fillRect(door.x - h, hz - h * 1.4, h * 2, h * 1.4);
-  }
-
-  function threadCurve(A, B, k) {
-    const cx = (A.x + B.x) / 2, cy = Math.min(A.y, B.y) - Math.abs(B.x - A.x) * .3 - 20, u = 1 - k;
-    return { x: u * u * A.x + 2 * u * k * cx + k * k * B.x, y: u * u * A.y + 2 * u * k * cy + k * k * B.y };
+  function newPulse(from) {
+    const cand = from == null ? edges : edges.filter(e => e[0] === from || e[1] === from);
+    const e = pick(cand.length ? cand : edges), fwd = from == null ? Math.random() < .5 : e[0] === from;
+    return { a: fwd ? e[0] : e[1], b: fwd ? e[1] : e[0], k: 0, v: rnd(.35, .7) };
   }
 
   const feed = document.getElementById('feed');
-  function decide(r, anchor) {
+  function decide(nd) {
     const [act, cls] = pick(ACTS), sym = pick(SYMS), conf = rnd(.61, .96).toFixed(2);
-    chips.push({ x: anchor.x, y: anchor.y - 26, text: `${r.name} · ${sym} · ${act}`, cls, life: 0 });
-    if (chips.length > (mobile ? 2 : 3)) chips.shift();
+    if (nd) { chips.push({ x: nd.x, y: nd.y - 18, text: `${sym}  ${act}  ${conf}`, life: 0 }); if (chips.length > (mobile ? 1 : 3)) chips.shift(); }
     const li = document.createElement('li');
-    li.innerHTML = `<span class="who">${r.name}</span><span><b>${sym}</b> ${conf}</span><span class="tag ${cls}">${act}</span>`;
+    li.innerHTML = `<b>${sym}</b>${conf}<span class="tag ${cls}">${act}</span>`;
     feed.prepend(li);
-    while (feed.children.length > 5) feed.lastChild.remove();
+    while (feed.children.length > 6) feed.lastChild.remove();
   }
 
   function drawLayer(arr, dt) {
@@ -694,150 +399,141 @@ footer a:hover{color:var(--text)}
     ctx.globalAlpha = 1;
   }
 
+  const BUCKETS = 10;
+  const bucket = Array.from({ length: BUCKETS }, () => []);
+  const hot = [];
+  function drawHead() {
+    const ry = Math.sin(t * .22) * .38 - .22, rx = .06 + Math.sin(t * .15) * .05;
+    const cyR = Math.cos(ry), syR = Math.sin(ry), cxR = Math.cos(rx), sxR = Math.sin(rx);
+    const cam = 3.4, F = 3.4, scanY = 1.3 - ((t * .22) % 1) * 2.9;
+    for (const b of bucket) b.length = 0; hot.length = 0;
+
+    // halo
+    const gl = ctx.createRadialGradient(hx, hy, 0, hx, hy, hs * 1.7);
+    gl.addColorStop(0, 'rgba(0,209,255,.16)'); gl.addColorStop(.5, 'rgba(0,120,200,.06)'); gl.addColorStop(1, 'rgba(0,120,200,0)');
+    ctx.fillStyle = gl; ctx.fillRect(hx - hs * 1.7, hy - hs * 1.7, hs * 3.4, hs * 3.4);
+
+    for (const p of HEAD) {
+      let x = p.x, y = p.y, z = p.z, fade = 1;
+      if (p.crown) {                               // the crown dissolves, streaming up into the cloud
+        const k = (t * .07 + p.ph) % 1, e = k * k;
+        y += e * 2.4; x += (p.ph - .5) * e * 1.4 + Math.sin(t + p.ph * 9) * e * .1; z += (p.ph - .5) * e * .5;
+        fade = 1 - k;
+      }
+      const X = x * cyR + z * syR, Z0 = -x * syR + z * cyR;
+      const Y = y * cxR - Z0 * sxR, Z = y * sxR + Z0 * cxR;
+      const s = F / (cam - Z), px = hx + X * hs * s * .5, py = hy - Y * hs * s * .5;
+      let b = (.18 + .82 * ((Z + 1) / 2)) * fade;
+      if (p.neck) b *= Math.max(0, 1 + (y + .86) * 1.4) * .8;
+      const d = Math.abs(p.y - scanY);
+      if (d < .07) { hot.push(px, py, s); continue; }
+      if (p.eye) { hot.push(px, py, s * 1.2); continue; }
+      const bi = Math.max(0, Math.min(BUCKETS - 1, Math.floor(b * BUCKETS)));
+      bucket[bi].push(px, py, s);
+    }
+    ctx.globalCompositeOperation = 'lighter';
+    const base = mobile ? .9 : 1.15;
+    for (let i = 0; i < BUCKETS; i++) {
+      const arr = bucket[i]; if (!arr.length) continue;
+      ctx.fillStyle = `rgba(0,${200 + i * 4},255,${.08 + i / BUCKETS * .62})`;
+      for (let j = 0; j < arr.length; j += 3) { const sz = base * arr[j + 2]; ctx.fillRect(arr[j], arr[j + 1], sz, sz); }
+    }
+    ctx.fillStyle = 'rgba(210,252,255,.95)'; ctx.shadowColor = '#00F0FF'; ctx.shadowBlur = 8;
+    for (let j = 0; j < hot.length; j += 3) { const sz = base * 1.5 * hot[j + 2]; ctx.fillRect(hot[j], hot[j + 1], sz, sz); }
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
   function frame(dt) {
     t += dt;
-    doorFlash = Math.max(0, doorFlash - dt * 1.4); eyeFlash = Math.max(0, eyeFlash - dt * 1.1);
-    for (const I of islands) I.cy = I.y + Math.sin(t * .6 + I.ph) * 7;
-
-    // sky: deep navy with a coffee-coloured dusk at the horizon
-    const sky = ctx.createLinearGradient(0, 0, 0, hz);
-    sky.addColorStop(0, '#030714'); sky.addColorStop(.45, '#0A1530'); sky.addColorStop(.82, '#1B2B55'); sky.addColorStop(1, '#4A3A3E');
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, hz + 2);
-    const dusk = ctx.createRadialGradient(head.x, hz, 0, head.x, hz, Math.max(W, H) * .6);
-    dusk.addColorStop(0, 'rgba(198,148,99,.42)'); dusk.addColorStop(.4, 'rgba(111,78,55,.18)'); dusk.addColorStop(1, 'rgba(111,78,55,0)');
-    ctx.fillStyle = dusk; ctx.fillRect(0, 0, W, hz + 2);
-
+    // night sky, cyan haze around the mind
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#02050F'); sky.addColorStop(.5, '#06102C'); sky.addColorStop(1, '#0A1A44');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     for (const s of stars) {
-      ctx.globalAlpha = (.3 + .7 * (.5 + .5 * Math.sin(t * 1.5 + s.ph))) * .85;
-      ctx.fillStyle = '#F5F0E6'; ctx.fillRect(s.x, s.y, s.r, s.r);
+      ctx.globalAlpha = (.25 + .75 * (.5 + .5 * Math.sin(t * 1.4 + s.ph))) * .7;
+      ctx.fillStyle = '#CFF8FF'; ctx.fillRect(s.x, s.y, s.r, s.r);
     }
     ctx.globalAlpha = 1;
-    // two moons
-    moons.forEach((mn, i) => {
-      const g = ctx.createRadialGradient(mn.x, mn.y, 0, mn.x, mn.y, mn.r * 4);
-      g.addColorStop(0, 'rgba(243,234,219,.22)'); g.addColorStop(1, 'rgba(243,234,219,0)');
-      ctx.fillStyle = g; circle(mn.x, mn.y, mn.r * 4); ctx.fill();
-      const b = ctx.createRadialGradient(mn.x - mn.r * .3, mn.y - mn.r * .3, 0, mn.x, mn.y, mn.r);
-      b.addColorStop(0, i ? '#E9B988' : '#FBF5EA'); b.addColorStop(1, i ? '#7A5338' : '#C9B79C');
-      ctx.fillStyle = b; circle(mn.x, mn.y, mn.r); ctx.fill();
-    });
 
-    drawLayer(layers.mid, dt);
+    drawLayer(layers.high, dt);
 
-    // rain that falls upward, from the sea into the sky
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    for (let i = 0; i < rise.length; i++) {
-      const d = rise[i]; d.y -= d.v * dt;
-      if (d.y + d.len < 0) { rise[i] = newDrop(false); continue; }
-      const g = ctx.createLinearGradient(0, d.y, 0, d.y + d.len);
-      g.addColorStop(0, 'rgba(243,234,219,.38)'); g.addColorStop(1, 'rgba(243,234,219,0)');
-      ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x, d.y + d.len); ctx.stroke();
-      if (d.glyph) { ctx.fillStyle = 'rgba(242,184,114,.6)'; ctx.fillText(d.glyph, d.x - 3, d.y - 3); }
+    // cloud network
+    for (const nd of nodes) {
+      nd.x += nd.vx * dt; nd.y += nd.vy * dt;
+      if (nd.x < W * (mobile ? .03 : .42) || nd.x > W * .99) nd.vx *= -1;
+      if (nd.y < H * .05 || nd.y > H * (mobile ? .25 : .4)) nd.vy *= -1;
+      nd.flash = Math.max(0, nd.flash - dt * 1.3);
+    }
+    ctx.lineWidth = 1;
+    for (const [i, j] of edges) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      ctx.strokeStyle = `rgba(0,240,255,${Math.max(0, .16 - d / 2400)})`;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    // the stream: links from the crown up into the network
+    const crown = { x: hx, y: hy - hs * .7 };
+    const near = nodes.map((n, i) => [Math.hypot(n.x - crown.x, n.y - crown.y), i]).sort((a, b) => a[0] - b[0]).slice(0, 3);
+    for (const [, i] of near) {
+      const n = nodes[i], g = ctx.createLinearGradient(crown.x, crown.y, n.x, n.y);
+      g.addColorStop(0, 'rgba(0,240,255,0)'); g.addColorStop(1, 'rgba(0,240,255,.22)');
+      ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(crown.x, crown.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+    }
+    for (const nd of nodes) {
+      const r = 1.6 + nd.flash * 2.5;
+      ctx.fillStyle = `rgba(0,240,255,${.55 + nd.flash * .45})`;
+      ctx.fillRect(nd.x - r / 2, nd.y - r / 2, r, r);
+      if (nd.flash > 0) { ctx.strokeStyle = `rgba(0,240,255,${nd.flash * .6})`; ctx.strokeRect(nd.x - 4 - (1 - nd.flash) * 10, nd.y - 4 - (1 - nd.flash) * 10, 8 + (1 - nd.flash) * 20, 8 + (1 - nd.flash) * 20); }
+    }
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      const P = pulses[i]; P.k += P.v * dt;
+      const a = nodes[P.a], b = nodes[P.b];
+      if (P.k >= 1) {
+        pulses.splice(i, 1); b.flash = 1;
+        if (Math.random() < .35) decide(b);
+        pulses.push(newPulse(P.b)); continue;
+      }
+      for (let j = 0; j < 6; j++) {
+        const kk = P.k - j * .03; if (kk < 0) continue;
+        ctx.fillStyle = `rgba(${j ? 0 : 220},${j ? 240 : 255},255,${j ? .5 - j * .08 : 1})`;
+        const s = j ? 2 : 2.6;
+        ctx.fillRect(a.x + (b.x - a.x) * kk - s / 2, a.y + (b.y - a.y) * kk - s / 2, s, s);
+      }
     }
 
     drawHead();
-
     drawLayer(layers.bank, dt);
-    drawSeaDoor();
+    // cyan light pooling on the cloud sea beneath the head
+    const pool = ctx.createRadialGradient(hx, hy + hs * 1.1, 0, hx, hy + hs * 1.1, hs * 1.6);
+    pool.addColorStop(0, 'rgba(0,240,255,.14)'); pool.addColorStop(1, 'rgba(0,240,255,0)');
+    ctx.fillStyle = pool; ctx.fillRect(hx - hs * 1.6, hy, hs * 3.2, hs * 2.6);
+    drawLayer(layers.low, dt);
 
-    // threads from every robot into the mind
-    const D = doorPoint(), states = robots.map(robotState), anchors = [];
-    ctx.setLineDash([2, 7]); ctx.strokeStyle = 'rgba(243,234,219,.22)'; ctx.lineWidth = 1;
-    // anchors need the robot geometry; compute heads first
-    states.forEach((st, i) => {
-      const h = robots[i].h;
-      anchors[i] = st.flip ? { x: st.x, y: st.y + h * .43 } : { x: st.x, y: st.y - h * .43 };
-      ctx.beginPath();
-      for (let k = 0; k <= 1.001; k += .05) { const p = threadCurve(anchors[i], D, k); k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }
-      ctx.stroke();
-    });
-    ctx.setLineDash([]);
-
-    islands.forEach(drawIsland);
-    robots.forEach((r, i) => {
-      const st = states[i], out = humanoid(st.x, st.y, r.h, st.P, st.flip, r.flash, r.armor);
-      r.flash = Math.max(0, r.flash - dt * 1.2);
-      if (r.role === 'oracle') {
-        const o = out.hR, pr = r.h * (.07 + Math.sin(t * 2.4) * .008);
-        const og = ctx.createRadialGradient(o.x, o.y - pr * .6, 0, o.x, o.y - pr * .6, pr * 3.2);
-        og.addColorStop(0, 'rgba(255,240,215,.95)'); og.addColorStop(.25, 'rgba(242,184,114,.6)'); og.addColorStop(1, 'rgba(242,184,114,0)');
-        ctx.fillStyle = og; circle(o.x, o.y - pr * .6, pr * 3.2); ctx.fill();
-      }
-      if (r.role === 'fisher') {
-        const hd = out.hL, tip = { x: hd.x - r.h * .62, y: hd.y - r.h * .5 };
-        ctx.strokeStyle = '#2A1D14'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(hd.x, hd.y); ctx.lineTo(tip.x, tip.y); ctx.stroke();
-        const lx = tip.x - 6 + Math.sin(t * .8) * 5, ly = hz - 12 + Math.sin(t * 2.2) * 2.5;
-        ctx.strokeStyle = 'rgba(243,234,219,.5)'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(tip.x, tip.y); ctx.quadraticCurveTo(tip.x - 14, (tip.y + ly) / 2, lx, ly - 9); ctx.stroke();
-        // the catch: a glowing candlestick
-        ctx.shadowColor = K.amber; ctx.shadowBlur = 14;
-        ctx.strokeStyle = K.amber; ctx.beginPath(); ctx.moveTo(lx, ly - 9); ctx.lineTo(lx, ly + 9); ctx.stroke();
-        ctx.fillStyle = K.amber; ctx.fillRect(lx - 3, ly - 5, 6, 10); ctx.shadowBlur = 0;
-      }
-    });
-
-    // pulses: robots send thoughts in (cream), the mind answers out (amber)
-    for (let i = pulses.length - 1; i >= 0; i--) {
-      const P = pulses[i]; P.k += P.v * dt;
-      const A = anchors[P.ri], pos = k => P.dir === 'in' ? threadCurve(A, D, k) : threadCurve(A, D, 1 - k);
-      for (let j = 0; j < 9; j++) {
-        const kk = P.k - j * .013; if (kk < 0) continue;
-        const p = pos(kk);
-        ctx.fillStyle = P.dir === 'in' ? `rgba(0,229,255,${j ? .55 - j * .055 : 1})` : `rgba(242,184,114,${j ? .6 - j * .06 : 1})`;
-        circle(p.x, p.y, j ? 2.4 - j * .2 : 3.2); ctx.fill();
-      }
-      if (P.k >= 1) {
-        pulses.splice(i, 1);
-        if (P.dir === 'in') {
-          doorFlash = 1; eyeFlash = 1;
-          pulses.push({ ri: Math.floor(Math.random() * robots.length), dir: 'out', k: 0, v: rnd(.28, .4) });
-        } else {
-          robots[P.ri].flash = 1; decide(robots[P.ri], anchors[P.ri]);
-          pulses.push({ ri: P.ri, dir: 'in', k: 0, v: rnd(.18, .3) });
-        }
-      }
-    }
-
-    // the mirror sea: everything above the horizon, reflected and rippling
-    const depth = H - hz, step = 3;
-    for (let yy = 0; yy < depth; yy += step) {
-      const sy = hz - yy - step; if (sy < 0) break;
-      const off = Math.sin(t * 1.3 + yy * .08) * (1 + yy * .045);
-      ctx.drawImage(cv, 0, sy * DPR, W * DPR, step * DPR, off, hz + yy, W, step + .5);
-    }
-    const sea = ctx.createLinearGradient(0, hz, 0, H);
-    sea.addColorStop(0, 'rgba(10,21,48,.35)'); sea.addColorStop(1, 'rgba(5,10,24,.88)');
-    ctx.fillStyle = sea; ctx.fillRect(0, hz, W, depth);
-    for (const g of glints) {
-      ctx.globalAlpha = .08 + .22 * (.5 + .5 * Math.sin(t * 1.7 + g.ph));
-      ctx.fillStyle = K.cream; ctx.fillRect(g.x + Math.sin(t * .5 + g.ph) * 6, g.y, g.w, 1);
-    }
-    ctx.globalAlpha = 1;
-    const hl = ctx.createLinearGradient(0, hz - 2, 0, hz + 3);
-    hl.addColorStop(0, 'rgba(242,184,114,0)'); hl.addColorStop(.5, 'rgba(242,184,114,.55)'); hl.addColorStop(1, 'rgba(242,184,114,0)');
-    ctx.fillStyle = hl; ctx.fillRect(0, hz - 2, W, 5);
-
-    drawLayer(layers.mist, dt);
-
-    // decision chips (not reflected)
-    ctx.font = '500 11px "IBM Plex Mono", monospace';
+    // decision labels in the network
+    ctx.font = '500 10.5px "JetBrains Mono", monospace';
     for (let i = chips.length - 1; i >= 0; i--) {
       const c = chips[i]; c.life += dt;
-      if (c.life > 2.8) { chips.splice(i, 1); continue; }
-      const a = Math.min(1, c.life * 4) * Math.min(1, (2.8 - c.life) * 2), y = c.y - c.life * 8;
-      const w = ctx.measureText(c.text).width + 30, x = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, c.x));
+      if (c.life > 3) { chips.splice(i, 1); continue; }
+      const a = Math.min(1, c.life * 4) * Math.min(1, (3 - c.life) * 2), w = ctx.measureText(c.text).width + 20;
+      const x = Math.max(8, Math.min(W - w - 8, c.x + 10)), y = c.y - c.life * 5;
       ctx.globalAlpha = a;
-      ctx.fillStyle = 'rgba(5,10,24,.82)'; rr(x - w / 2, y - 12, w, 24, 12); ctx.fill();
-      ctx.strokeStyle = 'rgba(198,148,99,.65)'; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = c.cls === 'long' ? K.amber : c.cls === 'short' ? K.terra : K.latte;
-      circle(x - w / 2 + 12, y, 3); ctx.fill();
-      ctx.fillStyle = K.cream; ctx.fillText(c.text, x - w / 2 + 20, y + 4);
+      ctx.fillStyle = 'rgba(3,8,22,.78)'; ctx.fillRect(x, y - 11, w, 22);
+      ctx.strokeStyle = 'rgba(0,240,255,.5)'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y - 10.5, w - 1, 21);
+      ctx.fillStyle = '#00F0FF'; ctx.fillRect(x, y - 11, 2, 22);
+      ctx.fillStyle = '#EAF6FF'; ctx.fillText(c.text, x + 11, y + 4);
+      ctx.beginPath(); ctx.moveTo(c.x, c.y + 18); ctx.lineTo(x, y + 11); ctx.strokeStyle = 'rgba(0,240,255,.35)'; ctx.stroke();
     }
     ctx.globalAlpha = 1;
 
-    // dim the world as the page scrolls so sections stay readable
-    const dim = Math.min(scroll / (H * .7), 1) * .72;
-    if (dim > 0) { ctx.fillStyle = `rgba(5,10,24,${dim})`; ctx.fillRect(0, 0, W, H); }
+    // vignette + grain
+    const vg = ctx.createRadialGradient(W * .55, H * .45, Math.min(W, H) * .3, W * .55, H * .45, Math.max(W, H) * .85);
+    vg.addColorStop(0, 'rgba(2,5,15,0)'); vg.addColorStop(1, 'rgba(2,5,15,.75)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = .045; ctx.translate(Math.random() * 160, Math.random() * 160);
+    ctx.fillStyle = grainPat; ctx.fillRect(-160, -160, W + 320, H + 320); ctx.restore();
+
+    const dim = Math.min(scroll / (H * .7), 1) * .7;
+    if (dim > 0) { ctx.fillStyle = `rgba(3,8,22,${dim})`; ctx.fillRect(0, 0, W, H); }
   }
 
   let last = performance.now();
@@ -846,9 +542,8 @@ footer a:hover{color:var(--text)}
   addEventListener('scroll', () => { scroll = scrollY; if (reduce) frame(0); }, { passive: true });
 
   build();
-  // seed the ticker so it never starts empty
-  robots.forEach(r => decide(r, { x: W / 2, y: H / 2 })); chips = [];
-  if (reduce) { t = 3; frame(0); } else requestAnimationFrame(loop);
+  for (let i = 0; i < 5; i++) decide(null);
+  if (reduce) { t = 2; frame(0); } else requestAnimationFrame(loop);
 })();
 </script>
 </body>
